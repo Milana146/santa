@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тайный Санта</title>
+<meta name="claude:search" content="Страница жеребьёвки Тайного Санты. Участник вводит своё имя, запускает рандомайзер и видит, кому он дарит подарок; на одном устройстве можно открыть только одно имя. Праздничная тёмно-зелёная открытка с красным акцентом.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f3d2e,#071f17);--card:light-dark(#fffaf2,#12291f);--ink:light-dark(#1b1b1b,#f3efe6);--red:#d8323c;--gold:#f2c14e;--grn:light-dark(#0f7a4f,#4fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{width:100%;max-width:440px;background:var(--card);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 20px 60px #0006}
+h1{font-weight:800;font-size:36px;line-height:1.05;margin:8px 0 6px;color:var(--red)}
+p{margin:0 0 16px}
+svg{width:96px;height:96px}
+input,button{width:100%;font:inherit;font-size:17px;min-height:48px;border-radius:12px}
+input{padding:0 14px;border:2px solid #8886;background:var(--card);color:var(--ink);margin-bottom:12px;text-align:center}
+button{border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);border:2px solid #8885;margin-top:8px}
+#err{color:var(--red);font-size:15px;min-height:1.4em;margin:-4px 0 10px}
+#drum{display:none;margin:8px 0 14px;padding:18px 8px;border-radius:14px;background:#0f3d2e14;border:2px dashed #8886}
+#name{display:block;font-size:42px;font-weight:800;line-height:1.1;color:var(--ink)}
+#drum.win{border-style:solid;border-color:var(--grn)}
+#drum.win #name{color:var(--grn)}
+#res{display:none}
+.hint{font-size:13px;opacity:.7;margin-top:16px}
+</style>
+<main>
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="42" width="64" height="48" rx="4" fill="#d8323c"/><rect x="12" y="30" width="76" height="16" rx="3" fill="#b3232c"/><rect x="45" y="30" width="10" height="60" fill="#f2c14e"/><path d="M50 30c-8-14-26-14-22-2 3 6 14 4 22 2zm0 0c8-14 26-14 22-2-3 6-14 4-22 2z" fill="#f2c14e"/></svg>
+<h1>Тайный Санта</h1>
+<form id="pick">
+<p>Введи своё имя и крути рандомайзер. Результат увидишь только ты.</p>
+<input id="who" autocomplete="off" placeholder="Твоё имя" aria-label="Твоё имя">
+<div id="err" role="alert"></div>
+<button id="go" type="submit">Крутить 🎲</button>
+</form>
+<div id="drum" aria-live="polite"><span id="name"></span></div>
+<div id="res">
+<p>Ты даришь подарок этому человеку. Тссс, никому не говори!</p>
+<button class="ghost" id="hide" type="button">Скрыть</button>
+</div>
+<div class="hint">На одном устройстве можно узнать результат только для одного имени.</div>
+</main>
+<script>
+{
+const D="W1si0JzQsNC90YHQuCIsICLQqNCw0LPQtdC9Il0sIFsi0KjQsNCz0LXQvSIsICLQnNCw0L3RgdC4Il0sIFsi0JzQuNC70LDQvdCwIiwgItCV0LPQvtGAIl0sIFsi0JvQtdGA0LAiLCAi0J3QuNC60LAiXSwgWyLQndC40LrQsCIsICLQnNC40LvQsNC90LAiXSwgWyLQoNGL0LbQuNC5IiwgItCb0LXRgNCwIl0sIFsi0JXQs9C+0YAiLCAi0KDRi9C20LjQuSJdXQ==";
+const M=new Map(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(D),c=>c.charCodeAt(0)))));
+const N=[...M.keys()];
+const $=id=>document.getElementById(id);
+const norm=s=>s.trim().toLowerCase().replace(/ё/g,'е');
+const K='santa-2026-v4';
+let mine=null;try{mine=localStorage.getItem(K)}catch(e){}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function show(me,animate){
+  const target=M.get(me),pool=N.filter(n=>n!==me);
+  $('pick').style.display='none';$('drum').style.display='block';$('drum').classList.remove('win');
+  const done=()=>{$('name').textContent=target;$('drum').classList.add('win');$('res').style.display='block'};
+  if(!animate||reduce){done();return}
+  let i=0,delay=50;
+  const step=()=>{ $('name').textContent=pool[i++%pool.length]; delay*=1.12; if(delay>420){setTimeout(done,350);return} setTimeout(step,delay)};
+  step();
+}
+$('pick').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=norm($('who').value);
+  const me=N.find(n=>norm(n)===v);
+  if(!me){$('err').textContent='Такого участника нет. Проверь, как написано имя.';return}
+  if(mine&&mine!==me){$('err').textContent='На этом устройстве уже открыт результат другого участника.';return}
+  $('err').textContent='';
+  try{localStorage.setItem(K,me)}catch(e){}
+  mine=me;show(me,true);
+});
+$('hide').addEventListener('click',()=>{$('name').textContent='';$('drum').style.display='none';$('res').style.display='none';$('who').value='';$('pick').style.display='block'});
+}
+</script>
+</body></html>
