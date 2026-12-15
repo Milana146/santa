@@ -47,12 +47,12 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #8885;marg
 </main>
 <script>
 {
-const D="W1si0JzQsNC90YHQuCIsICLQqNCw0LPQtdC9Il0sIFsi0KjQsNCz0LXQvSIsICLQnNCw0L3RgdC4Il0sIFsi0JzQuNC70LDQvdCwIiwgItCV0LPQvtGAIl0sIFsi0JvQtdGA0LAiLCAi0J3QuNC60LAiXSwgWyLQndC40LrQsCIsICLQnNC40LvQsNC90LAiXSwgWyLQoNGL0LbQuNC5IiwgItCb0LXRgNCwIl0sIFsi0JXQs9C+0YAiLCAi0KDRi9C20LjQuSJdXQ==";
+const D="W1si0JzQsNC90YHQuCIsICLQqNCw0LPQtdC9Il0sIFsi0KjQsNCz0LXQvSIsICLQnNCw0L3RgdC4Il0sIFsi0JzQuNC70LDQvdCwIiwgItCb0LXRgNCwIl0sIFsi0JvQtdGA0LAiLCAi0J3QuNC60LAiXSwgWyLQndC40LrQsCIsICLQldCz0L7RgCJdLCBbItCg0YvQttC40LkiLCAi0JzQuNC70LDQvdCwIl0sIFsi0JXQs9C+0YAiLCAi0KDRi9C20LjQuSJdXQ==";
 const M=new Map(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(D),c=>c.charCodeAt(0)))));
 const N=[...M.keys()];
 const $=id=>document.getElementById(id);
 const norm=s=>s.trim().toLowerCase().replace(/ё/g,'е');
-const K='santa-2026-v4';
+const K='santa-2026-v5';
 let mine=null;try{mine=localStorage.getItem(K)}catch(e){}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function show(me,animate){
